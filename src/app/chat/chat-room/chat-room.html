@@ -1,0 +1,30 @@
+<div class="container mt-4 chat-box card shadow p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h5 class="m-0">NgChat 💬</h5>
+    <button class="btn btn-sm btn-danger" (click)="logout()">Logout</button>
+  </div>
+
+  <div #chatContainer class="chat-messages border rounded p-3 mb-3">
+    <div *ngFor="let msg of messages">
+      <div [ngClass]="msg.senderId === userId ? 'text-end' : 'text-start'">
+        <span
+          class="badge rounded-pill"
+          [ngClass]="msg.senderId === userId ? 'bg-success' : 'bg-secondary'"
+        >
+          {{ msg.text }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <form (ngSubmit)="sendMessage()" class="d-flex">
+    <input
+      type="text"
+      [(ngModel)]="newMessage"
+      name="message"
+      placeholder="Type a message..."
+      class="form-control me-2"
+    />
+    <button class="btn btn-primary" type="submit">Send</button>
+  </form>
+</div>

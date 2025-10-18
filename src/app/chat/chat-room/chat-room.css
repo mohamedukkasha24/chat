@@ -1,0 +1,9 @@
+.chat-box {
+  max-width: 600px;
+}
+
+.chat-messages {
+  height: 400px;
+  overflow-y: auto;
+  background: #f8f9fa;
+}
